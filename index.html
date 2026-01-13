@@ -1,0 +1,1077 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>บุญญฤทธ์ เจียรสุวรรณ - IT Internship Portfolio</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+TH:wght@300;400;500;600;700&family=Prompt:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        :root {
+            --primary: #2563EB;
+            --primary-dark: #1D4ED8;
+            --secondary: #10B981;
+            --background: #F8FAFC;
+            --surface: #FFFFFF;
+            --text-primary: #1E293B;
+            --text-secondary: #64748B;
+            --border: #E2E8F0;
+            --shadow: rgba(0, 0, 0, 0.1);
+        }
+
+        html {
+            scroll-behavior: smooth;
+        }
+
+        body {
+            font-family: 'IBM Plex Sans TH', 'Prompt', sans-serif;
+            background-color: var(--background);
+            color: var(--text-primary);
+            line-height: 1.6;
+            overflow-x: hidden;
+        }
+
+        /* Navigation */
+        nav {
+            position: fixed;
+            top: 0;
+            left: 0;
+            right: 0;
+            background: rgba(255, 255, 255, 0.95);
+            backdrop-filter: blur(10px);
+            padding: 1rem 2rem;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            z-index: 1000;
+            box-shadow: 0 2px 20px var(--shadow);
+            transition: all 0.3s ease;
+        }
+
+        .nav-logo {
+            font-size: 1.25rem;
+            font-weight: 700;
+            color: var(--primary);
+            text-decoration: none;
+        }
+
+        .nav-links {
+            display: flex;
+            gap: 2rem;
+            list-style: none;
+        }
+
+        .nav-links a {
+            text-decoration: none;
+            color: var(--text-secondary);
+            font-weight: 500;
+            transition: color 0.3s ease;
+            position: relative;
+        }
+
+        .nav-links a::after {
+            content: '';
+            position: absolute;
+            bottom: -5px;
+            left: 0;
+            width: 0;
+            height: 2px;
+            background: var(--primary);
+            transition: width 0.3s ease;
+        }
+
+        .nav-links a:hover {
+            color: var(--primary);
+        }
+
+        .nav-links a:hover::after {
+            width: 100%;
+        }
+
+        .hamburger {
+            display: none;
+            flex-direction: column;
+            cursor: pointer;
+            gap: 5px;
+        }
+
+        .hamburger span {
+            width: 25px;
+            height: 3px;
+            background: var(--text-primary);
+            transition: all 0.3s ease;
+        }
+
+        /* Hero Section */
+        .hero {
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 6rem 2rem 4rem;
+            background: linear-gradient(135deg, #F8FAFC 0%, #E2E8F0 100%);
+        }
+
+        .hero-content {
+            display: flex;
+            align-items: center;
+            gap: 4rem;
+            max-width: 1000px;
+            width: 100%;
+        }
+
+        .hero-image {
+            flex-shrink: 0;
+        }
+
+        .avatar {
+            width: 280px;
+            height: 280px;
+            border-radius: 50%;
+            background: linear-gradient(135deg, var(--primary) 0%, var(--secondary) 100%);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 6rem;
+            color: white;
+            box-shadow: 0 20px 40px rgba(37, 99, 235, 0.3);
+            animation: float 3s ease-in-out infinite;
+        }
+
+        @keyframes float {
+            0%, 100% { transform: translateY(0); }
+            50% { transform: translateY(-10px); }
+        }
+
+        .hero-text {
+            flex: 1;
+        }
+
+        .hero-badge {
+            display: inline-block;
+            background: var(--secondary);
+            color: white;
+            padding: 0.5rem 1rem;
+            border-radius: 50px;
+            font-size: 0.875rem;
+            font-weight: 600;
+            margin-bottom: 1rem;
+            animation: pulse 2s ease-in-out infinite;
+        }
+
+        @keyframes pulse {
+            0%, 100% { transform: scale(1); }
+            50% { transform: scale(1.05); }
+        }
+
+        .hero h1 {
+            font-size: 3rem;
+            font-weight: 700;
+            margin-bottom: 0.5rem;
+            background: linear-gradient(135deg, var(--text-primary) 0%, var(--primary) 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+
+        .hero-role {
+            font-size: 1.5rem;
+            color: var(--text-secondary);
+            margin-bottom: 1.5rem;
+        }
+
+        .hero-stats {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 1.5rem;
+            margin-bottom: 2rem;
+        }
+
+        .stat-item {
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+            color: var(--text-secondary);
+            font-size: 0.95rem;
+        }
+
+        .stat-item svg {
+            width: 20px;
+            height: 20px;
+            color: var(--primary);
+        }
+
+        .hero-buttons {
+            display: flex;
+            gap: 1rem;
+            flex-wrap: wrap;
+        }
+
+        .btn {
+            display: inline-flex;
+            align-items: center;
+            gap: 0.5rem;
+            padding: 1rem 2rem;
+            border-radius: 12px;
+            font-weight: 600;
+            font-size: 1rem;
+            text-decoration: none;
+            transition: all 0.3s ease;
+            cursor: pointer;
+            border: none;
+        }
+
+        .btn-primary {
+            background: var(--primary);
+            color: white;
+            box-shadow: 0 4px 15px rgba(37, 99, 235, 0.3);
+        }
+
+        .btn-primary:hover {
+            background: var(--primary-dark);
+            transform: translateY(-2px);
+            box-shadow: 0 6px 20px rgba(37, 99, 235, 0.4);
+        }
+
+        .btn-secondary {
+            background: var(--surface);
+            color: var(--text-primary);
+            border: 2px solid var(--border);
+        }
+
+        .btn-secondary:hover {
+            border-color: var(--primary);
+            color: var(--primary);
+        }
+
+        /* Section Styles */
+        section {
+            padding: 5rem 2rem;
+            max-width: 1000px;
+            margin: 0 auto;
+        }
+
+        .section-title {
+            font-size: 2rem;
+            font-weight: 700;
+            margin-bottom: 2rem;
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+        }
+
+        .section-title svg {
+            width: 32px;
+            height: 32px;
+            color: var(--primary);
+        }
+
+        .section-title::after {
+            content: '';
+            flex: 1;
+            height: 2px;
+            background: linear-gradient(to right, var(--primary), transparent);
+        }
+
+        /* Experience Section */
+        .timeline {
+            position: relative;
+            padding-left: 2rem;
+        }
+
+        .timeline::before {
+            content: '';
+            position: absolute;
+            left: 0;
+            top: 0;
+            bottom: 0;
+            width: 2px;
+            background: linear-gradient(to bottom, var(--primary), var(--secondary));
+        }
+
+        .timeline-item {
+            position: relative;
+            padding-bottom: 2.5rem;
+            padding-left: 2rem;
+            opacity: 0;
+            transform: translateX(-20px);
+            transition: all 0.6s ease;
+        }
+
+        .timeline-item.visible {
+            opacity: 1;
+            transform: translateX(0);
+        }
+
+        .timeline-item::before {
+            content: '';
+            position: absolute;
+            left: -2rem;
+            top: 0;
+            width: 16px;
+            height: 16px;
+            border-radius: 50%;
+            background: var(--primary);
+            border: 3px solid var(--surface);
+            box-shadow: 0 0 0 3px var(--primary);
+        }
+
+        .timeline-date {
+            font-size: 0.875rem;
+            color: var(--primary);
+            font-weight: 600;
+            margin-bottom: 0.5rem;
+        }
+
+        .timeline-title {
+            font-size: 1.25rem;
+            font-weight: 600;
+            margin-bottom: 0.25rem;
+        }
+
+        .timeline-company {
+            color: var(--text-secondary);
+            margin-bottom: 0.75rem;
+        }
+
+        .timeline-description {
+            color: var(--text-secondary);
+            font-size: 0.95rem;
+        }
+
+        .timeline-description ul {
+            margin-top: 0.5rem;
+            padding-left: 1.25rem;
+        }
+
+        .timeline-description li {
+            margin-bottom: 0.25rem;
+        }
+
+        /* Skills Section */
+        .skills-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 2rem;
+        }
+
+        .skill-category {
+            background: var(--surface);
+            border-radius: 16px;
+            padding: 1.5rem;
+            box-shadow: 0 4px 20px var(--shadow);
+            opacity: 0;
+            transform: translateY(20px);
+            transition: all 0.6s ease;
+        }
+
+        .skill-category.visible {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        .skill-category h3 {
+            font-size: 1.1rem;
+            margin-bottom: 1rem;
+            color: var(--text-secondary);
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+
+        .skill-tags {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 0.75rem;
+        }
+
+        .skill-tag {
+            padding: 0.5rem 1rem;
+            border-radius: 50px;
+            font-size: 0.875rem;
+            font-weight: 500;
+            transition: all 0.3s ease;
+        }
+
+        .skill-tag:hover {
+            transform: scale(1.05);
+        }
+
+        .skill-advanced {
+            background: linear-gradient(135deg, rgba(37, 99, 235, 0.1) 0%, rgba(37, 99, 235, 0.2) 100%);
+            color: var(--primary);
+            border: 2px solid var(--primary);
+        }
+
+        .skill-intermediate {
+            background: var(--background);
+            color: var(--text-secondary);
+            border: 2px solid var(--border);
+        }
+
+        /* Education Section */
+        .education-card {
+            background: var(--surface);
+            border-radius: 16px;
+            padding: 2rem;
+            box-shadow: 0 4px 20px var(--shadow);
+            display: flex;
+            align-items: center;
+            gap: 2rem;
+            opacity: 0;
+            transform: translateY(20px);
+            transition: all 0.6s ease;
+        }
+
+        .education-card.visible {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        .education-icon {
+            width: 80px;
+            height: 80px;
+            border-radius: 16px;
+            background: linear-gradient(135deg, var(--primary) 0%, var(--primary-dark) 100%);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            flex-shrink: 0;
+        }
+
+        .education-icon svg {
+            width: 40px;
+            height: 40px;
+            color: white;
+        }
+
+        .education-info h3 {
+            font-size: 1.25rem;
+            font-weight: 600;
+            margin-bottom: 0.25rem;
+        }
+
+        .education-info .university {
+            color: var(--text-secondary);
+            margin-bottom: 0.75rem;
+        }
+
+        .education-details {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 1.5rem;
+            font-size: 0.9rem;
+            color: var(--text-secondary);
+        }
+
+        .education-details span {
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+
+        /* Strengths Section */
+        .strengths-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 1.5rem;
+        }
+
+        .strength-card {
+            background: var(--surface);
+            border-radius: 12px;
+            padding: 1.5rem;
+            text-align: center;
+            box-shadow: 0 4px 15px var(--shadow);
+            opacity: 0;
+            transform: scale(0.9);
+            transition: all 0.5s ease;
+        }
+
+        .strength-card.visible {
+            opacity: 1;
+            transform: scale(1);
+        }
+
+        .strength-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 8px 25px var(--shadow);
+        }
+
+        .strength-icon {
+            font-size: 2rem;
+            margin-bottom: 0.75rem;
+        }
+
+        .strength-card h4 {
+            font-size: 1rem;
+            font-weight: 600;
+            margin-bottom: 0.5rem;
+        }
+
+        .strength-card p {
+            font-size: 0.875rem;
+            color: var(--text-secondary);
+        }
+
+        /* Hobbies Section */
+        .hobbies-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+            gap: 1rem;
+        }
+
+        .hobby-card {
+            background: var(--surface);
+            border-radius: 12px;
+            padding: 1.25rem;
+            text-align: center;
+            box-shadow: 0 4px 15px var(--shadow);
+            opacity: 0;
+            transform: translateY(20px);
+            transition: all 0.5s ease;
+        }
+
+        .hobby-card.visible {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        .hobby-card:hover {
+            background: linear-gradient(135deg, var(--primary) 0%, var(--primary-dark) 100%);
+            color: white;
+        }
+
+        .hobby-card:hover .hobby-icon {
+            color: white;
+        }
+
+        .hobby-card:hover .hobby-name {
+            color: white;
+        }
+
+        .hobby-icon {
+            font-size: 1.75rem;
+            margin-bottom: 0.5rem;
+            transition: color 0.3s ease;
+        }
+
+        .hobby-name {
+            font-size: 0.9rem;
+            font-weight: 500;
+            transition: color 0.3s ease;
+        }
+
+        /* Contact Section */
+        .contact-section {
+            background: linear-gradient(135deg, var(--primary) 0%, var(--primary-dark) 100%);
+            color: white;
+            text-align: center;
+            border-radius: 24px;
+            margin: 2rem;
+            max-width: calc(1000px - 4rem);
+        }
+
+        .contact-section .section-title {
+            color: white;
+            justify-content: center;
+        }
+
+        .contact-section .section-title svg {
+            color: white;
+        }
+
+        .contact-section .section-title::after {
+            background: linear-gradient(to right, rgba(255,255,255,0.3), transparent);
+        }
+
+        .contact-info {
+            display: flex;
+            justify-content: center;
+            flex-wrap: wrap;
+            gap: 2rem;
+            margin-top: 2rem;
+        }
+
+        .contact-item {
+            display: flex;
+            align-items: center;
+            gap: 0.75rem;
+            color: white;
+            text-decoration: none;
+            padding: 1rem 1.5rem;
+            background: rgba(255, 255, 255, 0.1);
+            border-radius: 12px;
+            transition: all 0.3s ease;
+        }
+
+        .contact-item:hover {
+            background: rgba(255, 255, 255, 0.2);
+            transform: translateY(-2px);
+        }
+
+        .contact-item svg {
+            width: 24px;
+            height: 24px;
+        }
+
+        .contact-item span {
+            font-weight: 500;
+        }
+
+        /* Footer */
+        footer {
+            text-align: center;
+            padding: 2rem;
+            color: var(--text-secondary);
+            font-size: 0.9rem;
+        }
+
+        /* Responsive */
+        @media (max-width: 768px) {
+            .hamburger {
+                display: flex;
+            }
+
+            .nav-links {
+                position: absolute;
+                top: 100%;
+                left: 0;
+                right: 0;
+                background: var(--surface);
+                flex-direction: column;
+                padding: 1rem 2rem;
+                gap: 1rem;
+                display: none;
+                box-shadow: 0 10px 30px var(--shadow);
+            }
+
+            .nav-links.active {
+                display: flex;
+            }
+
+            .hero-content {
+                flex-direction: column;
+                text-align: center;
+            }
+
+            .avatar {
+                width: 200px;
+                height: 200px;
+                font-size: 4rem;
+            }
+
+            .hero h1 {
+                font-size: 2rem;
+            }
+
+            .hero-stats {
+                justify-content: center;
+            }
+
+            .hero-buttons {
+                justify-content: center;
+            }
+
+            .education-card {
+                flex-direction: column;
+                text-align: center;
+            }
+
+            .contact-info {
+                flex-direction: column;
+                align-items: center;
+            }
+        }
+
+        /* Scroll Animation Classes */
+        .fade-in {
+            opacity: 0;
+            transform: translateY(30px);
+            transition: all 0.6s ease;
+        }
+
+        .fade-in.visible {
+            opacity: 1;
+            transform: translateY(0);
+        }
+    </style>
+</head>
+<body>
+    <!-- Navigation -->
+    <nav>
+        <a href="#" class="nav-logo">BY Portfolio</a>
+        <ul class="nav-links" id="navLinks">
+            <li><a href="#about">เกี่ยวกับ</a></li>
+            <li><a href="#experience">ประสบการณ์</a></li>
+            <li><a href="#skills">ทักษะ</a></li>
+            <li><a href="#education">การศึกษา</a></li>
+            <li><a href="#strengths">จุดแข็ง</a></li>
+            <li><a href="#contact">ติดต่อ</a></li>
+        </ul>
+        <div class="hamburger" id="hamburger">
+            <span></span>
+            <span></span>
+            <span></span>
+        </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <section class="hero" id="about">
+        <div class="hero-content">
+            <div class="hero-image">
+                <div class="avatar">👨‍💻</div>
+            </div>
+            <div class="hero-text">
+                <span class="hero-badge">🔍 กำลังหาฝึกงาน</span>
+                <h1>บุญญฤทธ์ เจียรสุวรรณ</h1>
+                <p class="hero-role">นักศึกษาฝึกงานสาย IT และคอมพิวเตอร์</p>
+                <div class="hero-stats">
+                    <div class="stat-item">
+                        <svg fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0118 0z"/>
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 6a3 3 0 100 6 3 3 0 000-6z"/>
+                        </svg>
+                        <span>กรุงเทพและปริมณฑล</span>
+                    </div>
+                    <div class="stat-item">
+                        <svg fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 8v4l3 3m6-3a9 9 0 11-18 0 9 9 0 0118 0z"/>
+                        </svg>
+                        <span>อายุ 23 ปี</span>
+                    </div>
+                    <div class="stat-item">
+                        <svg fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z"/>
+                        </svg>
+                        <span>มีรถยนต์</span>
+                    </div>
+                </div>
+                <div class="hero-buttons">
+                    <a href="#" class="btn btn-primary" onclick="downloadResume(event)">
+                        <svg width="20" height="20" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 10v6m0 0l-3-3m3 3l3-3m2 8H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z"/>
+                        </svg>
+                        ดาวน์โหลด Resume
+                    </a>
+                    <a href="#contact" class="btn btn-secondary">
+                        <svg width="20" height="20" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 8l7.89 5.26a2 2 0 002.22 0L21 8M5 19h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z"/>
+                        </svg>
+                        ติดต่อ
+                    </a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Experience Section -->
+    <section id="experience">
+        <h2 class="section-title">
+            <svg fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M21 13.255A23.931 23.931 0 0112 15c-3.183 0-6.22-.62-9-1.745M16 6V4a2 2 0 00-2-2h-4a2 2 0 00-2 2v2m4 6h.01M5 20h14a2 2 0 002-2V8a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z"/>
+            </svg>
+            ประสบการณ์ทำงาน
+        </h2>
+        <div class="timeline">
+            <div class="timeline-item">
+                <span class="timeline-date">ม.ค. 2567 - มิ.ย. 2567 (6 เดือน)</span>
+                <h3 class="timeline-title">พนักงานเสริฟอาหาร</h3>
+                <p class="timeline-company">สุกี้จินดา ปทุมธานี</p>
+                <div class="timeline-description">
+                    <ul>
+                        <li>เปิด-ปิดร้านและจัดเตรียมพาชนะ/เครื่องปรุง</li>
+                        <li>เตรียมบาร์น้ำและทำน้ำซุบ</li>
+                        <li>ให้บริการเสริฟอาหารและคิดเงิน</li>
+                        <li>งานพาร์ทไทม์ เงินเดือน 400 บาท/วัน</li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Skills Section -->
+    <section id="skills">
+        <h2 class="section-title">
+            <svg fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9.663 17h4.673M12 3v1m6.364 1.636l-.707.707M21 12h-1M4 12H3m3.343-5.657l-.707-.707m2.828 9.9a5 5 0 117.072 0l-.548.547A3.374 3.374 0 0014 18.469V19a2 2 0 11-4 0v-.531c0-.895-.356-1.754-.988-2.386l-.548-.547z"/>
+            </svg>
+            ทักษะความสามารถ
+        </h2>
+        <div class="skills-grid">
+            <div class="skill-category">
+                <h3>⚡ ทักษะขั้นสูง</h3>
+                <div class="skill-tags">
+                    <span class="skill-tag skill-advanced">Python</span>
+                </div>
+            </div>
+            <div class="skill-category">
+                <h3>🛠️ ทักษะขั้นกลาง</h3>
+                <div class="skill-tags">
+                    <span class="skill-tag skill-intermediate">Ms Excel</span>
+                    <span class="skill-tag skill-intermediate">Ms Word</span>
+                    <span class="skill-tag skill-intermediate">Photoshop</span>
+                    <span class="skill-tag skill-intermediate">C#</span>
+                    <span class="skill-tag skill-intermediate">C/C++</span>
+                    <span class="skill-tag skill-intermediate">PL/SQL</span>
+                    <span class="skill-tag skill-intermediate">MySQL</span>
+                    <span class="skill-tag skill-intermediate">After Effects</span>
+                    <span class="skill-tag skill-intermediate">Premiere Pro</span>
+                    <span class="skill-tag skill-intermediate">UI Design</span>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Education Section -->
+    <section id="education">
+        <h2 class="section-title">
+            <svg fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 14l9-5-9-5-9 5 9 5z"/>
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 14l6.16-3.422a12.083 12.083 0 01.665 6.479A11.952 11.952 0 0012 20.055a11.952 11.952 0 00-6.824-2.998 12.078 12.078 0 01.665-6.479L12 14z"/>
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 14v6m-3-3h6"/>
+            </svg>
+            การศึกษา
+        </h2>
+        <div class="education-card fade-in">
+            <div class="education-icon">
+                <svg fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 21V5a2 2 0 00-2-2H7a2 2 0 00-2 2v16m14 0h2m-2 0h-5m-9 0H3m2 0h5M9 7h1m-1 4h1m4-4h1m-1 4h1m-5 10v-5a1 1 0 011-1h2a1 1 0 011 1v5m-4 0h4"/>
+                </svg>
+            </div>
+            <div class="education-info">
+                <h3>วิทยาศาสตรบัณฑิต สาขาวิทยาการคอมพิวเตอร์</h3>
+                <p class="university">มหาวิทยาลัยเทคโนโลยีราชมงคลธัญบุรี</p>
+                <div class="education-details">
+                    <span>📅 จบการศึกษา: 2570</span>
+                    <span>📊 GPA: 2.24/4.00</span>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Strengths Section -->
+    <section id="strengths">
+        <h2 class="section-title">
+            <svg fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12l2 2 4-4M7.835 4.697a3.42 3.42 0 001.946-.806 3.42 3.42 0 014.438 0 3.42 3.42 0 001.946.806 3.42 3.42 0 013.138 3.138 3.42 3.42 0 00.806 1.946 3.42 3.42 0 010 4.438 3.42 3.42 0 00-.806 1.946 3.42 3.42 0 01-3.138 3.138 3.42 3.42 0 00-1.946.806 3.42 3.42 0 01-4.438 0 3.42 3.42 0 00-1.946-.806 3.42 3.42 0 01-3.138-3.138 3.42 3.42 0 00-.806-1.946 3.42 3.42 0 010-4.438 3.42 3.42 0 00.806-1.946 3.42 3.42 0 013.138-3.138z"/>
+            </svg>
+            จุดแข็ง
+        </h2>
+        <div class="strengths-grid">
+            <div class="strength-card fade-in">
+                <div class="strength-icon">🚀</div>
+                <h4>ทันยุคสมัย</h4>
+                <p>พร้อมเรียนรู้เทคโนโลยีใหม่ๆ อยู่เสมอ</p>
+            </div>
+            <div class="strength-card fade-in">
+                <div class="strength-icon">👂</div>
+                <h4>เป็นผู้ฟังที่ดี</h4>
+                <p>รับฟังความคิดเห็นและนำไปปรับปรุง</p>
+            </div>
+            <div class="strength-card fade-in">
+                <div class="strength-icon">🎯</div>
+                <h4>จับประเด็นเก่ง</h4>
+                <p>เข้าใจปัญหาและหาทางแก้ไขได้ดี</p>
+            </div>
+            <div class="strength-card fade-in">
+                <div class="strength-icon">📋</div>
+                <h4>นำแผนปฏิบัติ</h4>
+                <p>สามารถแปลงแนวคิดเป็นการปฏิบัติจริง</p>
+            </div>
+            <div class="strength-card fade-in">
+                <div class="strength-icon">💝</div>
+                <h4>เคารพเกรงใจ</h4>
+                <p>มีมารยาทและความเป็นมืออาชีพ</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- Hobbies Section -->
+    <section id="hobbies">
+        <h2 class="section-title">
+            <svg fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M14.828 14.828a4 4 0 01-5.656 0M9 10h.01M15 10h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z"/>
+            </svg>
+            งานอดิเรก
+        </h2>
+        <div class="hobbies-grid">
+            <div class="hobby-card fade-in">
+                <div class="hobby-icon">🎮</div>
+                <div class="hobby-name">เล่นเกม</div>
+            </div>
+            <div class="hobby-card fade-in">
+                <div class="hobby-icon">🎤</div>
+                <div class="hobby-name">ร้องเพลง</div>
+            </div>
+            <div class="hobby-card fade-in">
+                <div class="hobby-icon">🎷</div>
+                <div class="hobby-name">แซ็กโซโฟน</div>
+            </div>
+            <div class="hobby-card fade-in">
+                <div class="hobby-icon">🍳</div>
+                <div class="hobby-name">ทำอาหาร</div>
+            </div>
+            <div class="hobby-card fade-in">
+                <div class="hobby-icon">🍰</div>
+                <div class="hobby-name">ทำขนม</div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Contact Section -->
+    <section class="contact-section" id="contact">
+        <h2 class="section-title">
+            <svg fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 8l7.89 5.26a2 2 0 002.22 0L21 8M5 19h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z"/>
+            </svg>
+            ติดต่อ
+        </h2>
+        <div class="contact-info">
+            <a href="/cdn-cgi/l/email-protection#3250475c4b53405b5603060200060772555f535b5e1c515d5f" class="contact-item">
+                <svg fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 8l7.89 5.26a2 2 0 002.22 0L21 8M5 19h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z"/>
+                </svg>
+                <span><span class="__cf_email__" data-cfemail="1a786f74637b68737e2b2e2a282e2f5a7d777b737634797577">[email&#160;protected]</span></span>
+            </a>
+            <a href="tel:0829534238" class="contact-item">
+                <svg fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 5a2 2 0 012-2h3.28a1 1 0 01.948.684l1.498 4.493a1 1 0 01-.502 1.21l-2.257 1.13a11.042 11.042 0 005.516 5.516l1.13-2.257a1 1 0 011.21-.502l4.493 1.498a1 1 0 01.684.949V19a2 2 0 01-2 2h-1C9.716 21 3 14.284 3 6V5z"/>
+                </svg>
+                <span>082-953-4238</span>
+            </a>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer>
+        <p>© 2025 บุญญฤทธ์ เจียรสุวรรณ | IT Internship Portfolio</p>
+    </footer>
+
+    <script data-cfasync="false" src="/cdn-cgi/scripts/5c5dd728/cloudflare-static/email-decode.min.js"></script><script>
+        // Mobile Navigation Toggle
+        const hamburger = document.getElementById('hamburger');
+        const navLinks = document.getElementById('navLinks');
+
+        hamburger.addEventListener('click', () => {
+            navLinks.classList.toggle('active');
+        });
+
+        // Close mobile nav when clicking a link
+        document.querySelectorAll('.nav-links a').forEach(link => {
+            link.addEventListener('click', () => {
+                navLinks.classList.remove('active');
+            });
+        });
+
+        // Scroll Animation Observer
+        const observerOptions = {
+            threshold: 0.1,
+            rootMargin: '0px 0px -50px 0px'
+        };
+
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.classList.add('visible');
+                }
+            });
+        }, observerOptions);
+
+        // Observe all animated elements
+        document.querySelectorAll('.fade-in, .timeline-item, .skill-category, .education-card, .strength-card, .hobby-card').forEach(el => {
+            observer.observe(el);
+        });
+
+        // Download Resume Function
+        function downloadResume(e) {
+            e.preventDefault();
+            // สร้าง PDF จากข้อมูล resume
+            const { jsPDF } = window.jspdf;
+            const doc = new jsPDF();
+            
+            // ตั้งค่าฟอนต์
+            doc.setFont('thsarabunnew', 'normal');
+            
+            // หัวเรื่อง
+            doc.setFontSize(22);
+            doc.text('บุญญฤทธ์ เจียรสุวรรณ', 105, 20, { align: 'center' });
+            
+            doc.setFontSize(14);
+            doc.text('นักศึกษาฝึกงานสาย IT / คอมพิวเตอร์', 105, 30, { align: 'center' });
+            
+            // ข้อมูลติดต่อ
+            doc.setFontSize(11);
+            doc.text('อีเมล: bunyarid140245@gmail.com | โทร: 082-953-4238', 105, 40, { align: 'center' });
+            doc.text('พื้นที่ทำงาน: กรุงเทพและปริมณฑล', 105, 48, { align: 'center' });
+            
+            // เส้นแบ่ง
+            doc.line(20, 55, 190, 55);
+            
+            // ตำแหน่งที่ต้องการ
+            doc.setFontSize(14);
+            doc.setFont(undefined, 'bold');
+            doc.text('ตำแหน่งที่ต้องการ', 20, 70);
+            doc.setFont(undefined, 'normal');
+            doc.setFontSize(11);
+            doc.text('นักศึกษาฝึกงาน (ไอที / คอมพิวเตอร์)', 20, 78);
+            
+            // ประสบการณ์ทำงาน
+            doc.setFontSize(14);
+            doc.setFont(undefined, 'bold');
+            doc.text('ประสบการณ์ทำงาน', 20, 95);
+            doc.setFont(undefined, 'normal');
+            doc.setFontSize(11);
+            doc.text('พนักงานเสริฟอาหาร - สุกี้จินดา ปทุมธานี', 20, 103);
+            doc.setFontSize(10);
+            doc.text('ม.ค. 2567 - มิ.ย. 2567 | เงินเดือน 400 บาท/วัน', 20, 110);
+            doc.text('• เปิด-ปิดร้าน จัดเตรียมพาชนะ/เครื่องปรุง', 25, 118);
+            doc.text('• เตรียมบาร์น้ำ ทำน้ำซุบ เสริฟอาหาร คิดเงิน', 25, 125);
+            
+            // การศึกษา
+            doc.setFontSize(14);
+            doc.setFont(undefined, 'bold');
+            doc.text('การศึกษา', 20, 142);
+            doc.setFont(undefined, 'normal');
+            doc.setFontSize(11);
+            doc.text('วิทยาศาสตรบัณฑิต สาขาวิทยาการคอมพิวเตอร์', 20, 150);
+            doc.text('มหาวิทยาลัยเทคโนโลยีราชมงคลธัญบุรี', 20, 158);
+            doc.text('GPA: 2.24/4.00 | จบการศึกษา: 2570', 20, 166);
+            
+            // ทักษะ
+            doc.setFontSize(14);
+            doc.setFont(undefined, 'bold');
+            doc.text('ทักษะ', 20, 183);
+            doc.setFont(undefined, 'normal');
+            doc.setFontSize(11);
+            doc.text('ทักษะขั้นสูง: Python', 25, 191);
+            doc.text('ทักษะขั้นกลาง: Ms Excel, Ms Word, Photoshop, C#, C/C++,', 25, 198);
+            doc.text('PL/SQL, MySQL, Adobe After Effects, Premiere Pro, UI Design', 25, 205);
+            
+            // จุดแข็ง
+            doc.setFontSize(14);
+            doc.setFont(undefined, 'bold');
+            doc.text('จุดแข็ง', 20, 222);
+            doc.setFont(undefined, 'normal');
+            doc.setFontSize(10);
+            doc.text('• ทันยุคสมัย | • เป็นผู้ฟังที่ดี | • เก่งในการจับประเด็นปัญหา', 25, 229);
+            doc.text('• เก่งในการนำแผนมาปฏิบัติ | • มีความเคารพเกรงใจผู้อื่น', 25, 235);
+            
+            // บันทึก PDF
+            doc.save('Bunyaret_Resume.pdf');
+        }
+
+        // Include jsPDF library
+        const script = document.createElement('script');
+        script.src = 'https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js';
+        document.head.appendChild(script);
+    </script>
+</body>
+</html>
